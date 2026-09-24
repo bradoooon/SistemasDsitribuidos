@@ -42,7 +42,8 @@ INSTALLED_APPS = [
     'catalogos',
     'usuarios',
     'inscripcion',
-    'tutorias'
+    'tutorias',
+    'general'
 ]
 
 MIDDLEWARE = [
@@ -57,10 +58,13 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'Homework.urls'
 
+#Agregamos OS para poder concatenar la busqueda de nuestras plantillas en las carpeta templates/
+import os
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        #Ocupamos OS para poder concatenar el directorio y encontrar los templates
+        'DIRS': [os.path.join(BASE_DIR, 'templates')],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
