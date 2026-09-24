@@ -22,4 +22,5 @@ urlpatterns = [
     #Ruta que se resuelve en un conjunto de rutas en una aplicación
     #path('catalogos/', include('catalogos.urls')),
     path('', include('general.urls')),
+    path('proyecto/', include('proyecto.urls')),
 ]

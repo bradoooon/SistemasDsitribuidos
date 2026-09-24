@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     #Definidas para las apps de los programadores
+    'proyecto',
     'catalogos',
     'usuarios',
     'inscripcion',
@@ -114,7 +115,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'es'
 
-TIME_ZONE = 'UTA'
+TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
