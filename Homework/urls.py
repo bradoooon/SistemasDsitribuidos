@@ -20,6 +20,6 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     #Ruta que se resuelve en un conjunto de rutas en una aplicación
-    #path('catalogos/', include('catalogos.urls')),
+    path('catalogos/', include('catalogos.urls')),
     path('', include('general.urls')),
 ]
