@@ -4,7 +4,7 @@ from django.http import HttpResponse, JsonResponse
 
 # Create your views here.
 def home(request):
-    return HttpResponse('<h2 style="color: blueviolet;">Respuesta HTTP<h2>')
+    return render(request, 'index.html')
 
 def json(request):
     data = {'numeControl': '23370812', 'nombre': 'Brandon', 'semestre':9}
