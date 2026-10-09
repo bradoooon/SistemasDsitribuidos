@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block titulo %} App principal {% endblock %}
+    </title>
+</head>
+<body>
+    <h1>Estas en la plantilla base</h1>
+
+    {% block encabezado %}
+        <h3>Este el bloque de dencabezado de la base</h3>
+    {% endblock %}
+
+    {% block menu %}
+        <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Catalogos</a></li>
+            <li><a href="#">Inscripción</a></li>
+            <li><a href="#">Tutoria</a></li>
+            <li><a href="#">Usuario</a></li>
+            <br>
+        </ul>
+    {% endblock %}
+
+    {% block contenido %}
+        <p>Texto en el base.html</p>  
+    {% endblock %} 
+
+</body>
+</html>

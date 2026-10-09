@@ -6,3 +6,5 @@ db.sqlite3
 *.log
 media/
 staticfiles/
+*.sqlite3
+dbsdycn.sqlite3

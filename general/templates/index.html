@@ -1,11 +1,13 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi App</title>
-</head>
-<body style="background-color: black;">
-    <h1 style="color: blueviolet;">Estas en una plantilla Django</h1>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block titulo %}
+    Home
+{% endblock %}
+
+{% block encabezado %}
+    <h3>Este el bloque heredado de la base</h3>
+{% endblock %}
+
+{% block contenido %}
+        <p>Texto heredado para la plantilla de General</p>  
+{% endblock %} 
