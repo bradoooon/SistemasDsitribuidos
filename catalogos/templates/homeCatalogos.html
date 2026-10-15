@@ -1,11 +1,100 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1 style="color: blueviolet;">Estas en el Home de Catalogos</h1>
-</body>
-</html>
+```html
+{% extends 'base.html' %}
+
+{% block titulo %}
+    Catálogo de ropa
+{% endblock %}
+
+{% block h1 %}
+    <h1>Catálogo de productos</h1>
+{% endblock %}
+
+{% block encabezado %}
+    <h3>Encuentra tu estilo</h3>
+    <p>Consulta nuestros productos disponibles.</p>
+{% endblock %}
+
+{% block contenido %}
+
+    <h2>Ropa disponible</h2>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Talla</th>
+                <th>Color</th>
+                <th>Precio</th>
+                <th>Existencias</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>001</td>
+                <td>Playera básica</td>
+                <td>Playeras</td>
+                <td>M</td>
+                <td>Negro</td>
+                <td>$199.00</td>
+                <td>25</td>
+            </tr>
+
+            <tr>
+                <td>002</td>
+                <td>Jeans rectos</td>
+                <td>Pantalones</td>
+                <td>32</td>
+                <td>Azul</td>
+                <td>$499.00</td>
+                <td>12</td>
+            </tr>
+
+            <tr>
+                <td>003</td>
+                <td>Sudadera oversize</td>
+                <td>Sudaderas</td>
+                <td>L</td>
+                <td>Gris</td>
+                <td>$649.00</td>
+                <td>8</td>
+            </tr>
+
+            <tr>
+                <td>004</td>
+                <td>Chamarra de mezclilla</td>
+                <td>Chamarras</td>
+                <td>M</td>
+                <td>Azul claro</td>
+                <td>$899.00</td>
+                <td>5</td>
+            </tr>
+
+            <tr>
+                <td>005</td>
+                <td>Camisa casual</td>
+                <td>Camisas</td>
+                <td>S</td>
+                <td>Blanco</td>
+                <td>$379.00</td>
+                <td>18</td>
+            </tr>
+
+            <tr>
+                <td>006</td>
+                <td>Short deportivo</td>
+                <td>Deportiva</td>
+                <td>M</td>
+                <td>Verde</td>
+                <td>$249.00</td>
+                <td>20</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>Total de productos diferentes: 6</p>
+
+{% endblock %}
+```
