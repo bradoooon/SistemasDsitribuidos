@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+    Registro de usuarios
+{% endblock %}
+
+{% block h1 %}
+    <h1>Administración de usuarios</h1>
+{% endblock %}
+
+{% block encabezado %}
+    <h3>Registro de nuevos usuarios</h3>
+    <p>Completa el siguiente formulario para registrar un usuario en el sistema.</p>
+{% endblock %}
+
+{% block contenido %}
+
+    <h2>Formulario de registro</h2>
+
+    <form action="#" method="post">
+
+        {% csrf_token %}
+
+        <p>
+            <label for="nombre">Nombre completo:</label>
+            <br>
+            <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Ingresa el nombre completo"
+                required
+            >
+        </p>
+
+        <p>
+            <label for="correo">Correo electrónico:</label>
+            <br>
+            <input
+                type="email"
+                id="correo"
+                name="correo"
+                placeholder="ejemplo@correo.com"
+                required
+            >
+        </p>
+
+        <p>
+            <button type="submit">Registrar usuario</button>
+            <button type="reset">Limpiar formulario</button>
+        </p>
+
+    </form>
+
+    <hr>
+
+    <h3>Información importante</h3>
+
+    <p>
+        Verifica que los datos ingresados sean correctos antes de
+        registrar al usuario. El correo electrónico debe tener un
+        formato válido y podrá utilizarse como medio de contacto.
+    </p>
+
+{% endblock %}
