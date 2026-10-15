@@ -1,35 +1,111 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        {% block titulo %} App principal {% endblock %}
-    </title>
+    <title>{% block titulo %} App principal {% endblock %}</title>
+
+    <script>
+        try {
+            if (localStorage.getItem('sidebar') === 'collapsed') {
+                document.documentElement.classList.add('sidebar-collapsed');
+            }
+        } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    {% block h1 %}
-        <h1>Estas en la plantilla base</h1>
-    {% endblock %}
+    <div class="layout-container">
 
-    {% block encabezado %}
-        <h3>Este el bloque de dencabezado de la base</h3>
-    {% endblock %}
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <span class="sidebar-title">Navegación</span>
+                <button class="sidebar-toggle" id="sidebarToggle"
+                        aria-label="Mostrar u ocultar menú" aria-expanded="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                         stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                </button>
+            </div>
 
-    {% block menu %}
-        <ul>
-            <li><a href="{% url 'home' %}">Inicio</a></li>
-            <li><a href="{% url 'homeCatalogos/' %}">Catalogos</a></li>
-            <li><a href="{% url 'homeInscripcion/' %}">Inscripción</a></li>
-            <li><a href="{% url 'homeTutorias/' %}">Tutoria</a></li>
-            <li><a href="{% url 'homeUsuarios/' %}">Usuario</a></li>
-            <br>
-        </ul>
-    {% endblock %}
+            {% block menu %}
+            <nav>
+                <ul>
+                    <li>
+                        <a href="{% url 'home' %}" data-label="Inicio"
+                           class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+                            <span class="label">Inicio</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'homeCatalogos/' %}" data-label="Catálogos"
+                           class="nav-link {% if request.resolver_match.url_name == 'homeCatalogos/' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg>
+                            <span class="label">Catálogos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'homeInscripcion/' %}" data-label="Inscripción"
+                           class="nav-link {% if request.resolver_match.url_name == 'homeInscripcion/' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg>
+                            <span class="label">Inscripción</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'homeTutorias/' %}" data-label="Tutoría"
+                           class="nav-link {% if request.resolver_match.url_name == 'homeTutorias/' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+                            <span class="label">Tutoría</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'homeUsuarios/' %}" data-label="Usuario"
+                           class="nav-link {% if request.resolver_match.url_name == 'homeUsuarios/' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                            <span class="label">Usuario</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            {% endblock %}
+        </aside>
 
-    {% block contenido %}
-        <p>Texto en el base.html</p>  
-    {% endblock %} 
+        <main class="main-content">
+            <header class="header">
+                {% block encabezado %}
+                    <h3>Este el bloque de encabezado de la base</h3>
+                {% endblock %}
+            </header>
 
+            <section class="content">
+                {% block contenido %}
+                    <p>Texto por defecto en el base.html</p>
+                {% endblock %}
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const root = document.documentElement;
+        const toggle = document.getElementById('sidebarToggle');
+
+        function syncAria() {
+            toggle.setAttribute('aria-expanded', !root.classList.contains('sidebar-collapsed'));
+        }
+        syncAria();
+
+        toggle.addEventListener('click', () => {
+            const collapsed = root.classList.toggle('sidebar-collapsed');
+            try { localStorage.setItem('sidebar', collapsed ? 'collapsed' : 'expanded'); } catch (e) {}
+            syncAria();
+        });
+    </script>
 </body>
 </html>
