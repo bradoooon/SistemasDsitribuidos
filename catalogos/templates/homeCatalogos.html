@@ -15,84 +15,34 @@
 
 {% block contenido %}
 
-    <h2>Ropa disponible</h2>
+    <h2>Carreras</h2>
 
-    <table border="1" cellpadding="10" cellspacing="0">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Producto</th>
-                <th>Categoría</th>
-                <th>Talla</th>
-                <th>Color</th>
-                <th>Precio</th>
-                <th>Existencias</th>
-            </tr>
-        </thead>
+    <table border="3" style="border-collapse: collapse; width: 70%;">
+    <thead>
+        <tr>
+            <th style="padding: 10px;">Clave</th>
+            <th style="padding: 10px;">Nombre</th>
+            <th style="padding: 10px;">Duración</th>
+        </tr>
+    </thead>
 
-        <tbody>
-            <tr>
-                <td>001</td>
-                <td>Playera básica</td>
-                <td>Playeras</td>
-                <td>M</td>
-                <td>Negro</td>
-                <td>$199.00</td>
-                <td>25</td>
-            </tr>
-
-            <tr>
-                <td>002</td>
-                <td>Jeans rectos</td>
-                <td>Pantalones</td>
-                <td>32</td>
-                <td>Azul</td>
-                <td>$499.00</td>
-                <td>12</td>
-            </tr>
-
-            <tr>
-                <td>003</td>
-                <td>Sudadera oversize</td>
-                <td>Sudaderas</td>
-                <td>L</td>
-                <td>Gris</td>
-                <td>$649.00</td>
-                <td>8</td>
-            </tr>
-
-            <tr>
-                <td>004</td>
-                <td>Chamarra de mezclilla</td>
-                <td>Chamarras</td>
-                <td>M</td>
-                <td>Azul claro</td>
-                <td>$899.00</td>
-                <td>5</td>
-            </tr>
-
-            <tr>
-                <td>005</td>
-                <td>Camisa casual</td>
-                <td>Camisas</td>
-                <td>S</td>
-                <td>Blanco</td>
-                <td>$379.00</td>
-                <td>18</td>
-            </tr>
-
-            <tr>
-                <td>006</td>
-                <td>Short deportivo</td>
-                <td>Deportiva</td>
-                <td>M</td>
-                <td>Verde</td>
-                <td>$249.00</td>
-                <td>20</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <p>Total de productos diferentes: 6</p>
+    <tbody>
+        <tr>
+            <td style="padding: 10px;">ING001</td>
+            <td style="padding: 10px;">Ingeniería en TICs</td>
+            <td style="padding: 10px;">4 años</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px;">ING002</td>
+            <td style="padding: 10px;">Ingeniería en Sistemas Computacionales</td>
+            <td style="padding: 10px;">4 años y medio</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px;">LIC001</td>
+            <td style="padding: 10px;">Licenciatura en Administración</td>
+            <td style="padding: 10px;">4 años</td>
+        </tr>
+    </tbody>
+</table>
 
 {% endblock %}
