@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-secondary">Guardar</button>
+        <a href="{% url 'listarCarreras' %}" class="btn btn-succes">Cancelar</a>
+    </form>
+{% endblock %}

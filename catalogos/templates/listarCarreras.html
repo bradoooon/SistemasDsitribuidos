@@ -1,10 +1,13 @@
 {% extends 'base.html' %}
 
 {% block contenido %}
+
     <h2>Catalogo de carreras</h2>    
-    <a href="#" class="btn btn-primary">Nueva Carrera</a>
+    <a href="{% url 'crearCarreras' %}" class="btn btn-primary">Nueva Carrera</a>
     <br>
     <br>
+
+    {% if carreras %}
     <table class="table">
         <thead>
             <tr>
@@ -28,4 +31,10 @@
             {% endfor %}
         </tbody>
     </table>
-{% endblock %}
+
+    {% else %}
+    <h3 style="color: red;">NO hay registros en la base de datos</h3>
+
+    {% endif %}
+
+    {% endblock %}
