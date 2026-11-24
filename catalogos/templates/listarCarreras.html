@@ -3,7 +3,7 @@
 {% block contenido %}
 
     <h2>Catalogo de carreras</h2>    
-    <a href="{% url 'crearCarreras' %}" class="btn btn-primary">Nueva Carrera</a>
+    <a href="{% url 'crearCarreras' %}" class="btn btn-success">Nueva Carrera</a>
     <br>
     <br>
 
@@ -24,8 +24,8 @@
                 <td>{{item.nombre}}</td>
                 <td>{{item.duracion}}</td>
                 <td>
-                    <a href="#" class="btn btn-secondary">Editar</a>
-                    <a href="#" class="btn btn-danger">Eliminar</a>
+                    <a href="{% url 'editarCarreras' item.id %}" class="btn btn-light">Editar</a>
+                    <a href="{% url 'eliminarCarreras' item.id  %}" class="btn btn-danger">Eliminar</a>
                 </td>
             </tr>
             {% endfor %}
@@ -35,6 +35,6 @@
     {% else %}
     <h3 style="color: red;">NO hay registros en la base de datos</h3>
 
-    {% endif %}
+    {% endif %} 
 
     {% endblock %}
