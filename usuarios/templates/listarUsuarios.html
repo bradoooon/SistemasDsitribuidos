@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+    <h2>Catálogo de usuarios</h2>
+    <a href="{% url 'crearUsuarios' %}" class="btn btn-success">Nuevo Usuario</a>
+    <br><br>
+
+    {% if usuarios %}
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Matrícula</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                    <th>Teléfono</th>
+                    <th>Carrera</th>
+                    <th>Activo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in usuarios %}
+                <tr>
+                    <td>{{ item.pk }}</td>
+                    <td>{{ item.matricula|default:"-" }}</td>
+                    <td>{{ item.nombre }} {{ item.apellidos }}</td>
+                    <td>{{ item.email }}</td>
+                    <td>
+                        <span class="badge rounded-pill px-3 py-2" style="background-color: {{ item.rol_estilo.bg }}; color: {{ item.rol_estilo.text }};">
+                            {{ item.get_rol_display }}
+                        </span>
+                    </td>
+                    <td>{{ item.telefono|default:"-" }}</td>
+                    <td>{{ item.carrera|default:"-" }}</td>
+                    <td>
+                        {% if item.activo %}
+                            <span class="badge bg-success">Activo</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactivo</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'editarUsuarios' item.pk %}" class="btn btn-light border btn-sm" title="Editar" aria-label="Editar">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </a>
+                        <a href="{% url 'eliminarUsuarios' item.pk %}" class="btn btn-danger btn-sm" title="Eliminar" aria-label="Eliminar">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <h3 class="text-danger">No hay usuarios registrados en la base de datos</h3>
+    {% endif %}
+{% endblock %}

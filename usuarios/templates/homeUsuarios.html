@@ -1,19 +1,11 @@
 {% extends 'base.html' %}
-{% load static %
-}
-{% block titulo %}
-    Registro de usuarios
-{% endblock %}
-
-{% block h1 %}
-    <h1>Administración de usuarios</h1>
-{% endblock %}
-
-{% block encabezado %}
-    <h3>Registro de nuevos usuarios</h3>
-    <p>Completa el siguiente formulario para registrar un usuario en el sistema.</p>
-{% endblock %}
+{% load static %}
 
 {% block contenido %}
-    <p>Hola desde la pantalla de usuarios</p>
+    <h2>Administración de usuarios</h2>
+    <p>Gestiona el registro, consulta, edición y baja de usuarios del sistema.</p>
+    <div class="d-flex gap-2">
+        <a href="{% url 'listarUsuarios' %}" class="btn btn-primary">Ver listado de usuarios</a>
+        <a href="{% url 'crearUsuarios' %}" class="btn btn-success">Nuevo usuario</a>
+    </div>
 {% endblock %}
